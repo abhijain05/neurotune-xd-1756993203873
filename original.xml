@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="EmployeeForm">
+    <Title>Employee Information</Title>
+    <FormContainer id="formContainer1">
+      <FormElement id="formElement1">
+        <Label id="label1" text="Employee ID"/>
+        <InputField id="inputField1" value="{/Employee/ID}"/>
+      </FormElement>
+      <FormElement id="formElement2">
+        <Label id="label2" text="First Name"/>
+        <InputField id="inputField2" value="{/Employee/FirstName}"/>
+      </FormElement>
+      <FormElement id="formElement3">
+        <Label id="label3" text="Last Name"/>
+        <InputField id="inputField3" value="{/Employee/LastName}"/>
+      </FormElement>
+      <FormElement id="formElement4">
+        <Label id="label4" text="Department"/>
+        <DropDownByKey id="dropDownByKey1" key="{/Employee/Department}" items="{/Departments}" keyField="DeptID" textField="DeptName"/>
+      </FormElement>
+      <FormElement id="formElement5">
+        <Label id="label5" text="Email"/>
+        <InputField id="inputField5" value="{/Employee/Email}"/>
+      </FormElement>
+      <FormElement id="formElement6">
+        <Label id="label6" text="Phone"/>
+        <InputField id="inputField6" value="{/Employee/Phone}"/>
+      </FormElement>
+      <!--Adding a message area for displaying errors or messages-->
+      <MessageArea id="messageArea1"/>
+    </FormContainer>
+    <Button id="saveButton" text="Save" press="handleSave"/>
+    <Button id="cancelButton" text="Cancel" press="handleCancel"/>
+
+  </View>
+  <Controller name="EmployeeFormController">
+    <!-- Methods -->
+    <Method name="handleSave">
+      <!--Implementation to save employee data-->
+      <Source>
+        <![CDATA[
+          //Implementation to save data to backend system.  This is placeholder code.
+          wdContext.currentContextElement().setID(wdContext.nodeEmployee().currentEmployeeElement().getID());
+          wdContext.currentContextElement().setFirstName(wdContext.nodeEmployee().currentEmployeeElement().getFirstName());
+          wdContext.currentContextElement().setLastName(wdContext.nodeEmployee().currentEmployeeElement().getLastName());
+          wdContext.currentContextElement().setDepartment(wdContext.nodeEmployee().currentEmployeeElement().getDepartment());
+          wdContext.currentContextElement().setEmail(wdContext.nodeEmployee().currentEmployeeElement().getEmail());
+          wdContext.currentContextElement().setPhone(wdContext.nodeEmployee().currentEmployeeElement().getPhone());
+
+          try {
+            //Your backend save logic here
+            wdComponentAPI.getMessageManager().reportSuccess("Data saved successfully!");
+          } catch (Exception e) {
+            wdComponentAPI.getMessageManager().reportException(e, true);
+          }
+        ]]>
+      </Source>
+    </Method>
+    <Method name="handleCancel">
+      <!--Implementation to cancel and clear data-->
+      <Source>
+        <![CDATA[
+          //Implementation to clear the form.  This is placeholder code.
+          wdContext.nodeEmployee().clear();
+        ]]>
+      </Source>
+    </Method>
+    <Method name="wdDoInit">
+      <Source>
+        <![CDATA[
+          //Initialization logic, e.g., fetching department data. Placeholder Code.
+          wdContext.nodeDepartments().bind(wdThis.getDepartments());
+          //Adding Test Data
+          wdContext.nodeEmployee().createNodeWithKey(new String[] {"1"});
+          wdContext.nodeEmployee().currentEmployeeElement().setID("1");
+          wdContext.nodeEmployee().currentEmployeeElement().setFirstName("John");
+          wdContext.nodeEmployee().currentEmployeeElement().setLastName("Doe");
+          wdContext.nodeEmployee().currentEmployeeElement().setDepartment("100");
+          wdContext.nodeEmployee().currentEmployeeElement().setEmail("john.doe@example.com");
+          wdContext.nodeEmployee().currentEmployeeElement().setPhone("123-456-7890");
+
+        ]]>
+      </Source>
+    </Method>
+    <!-- Dummy method to provide department data;  replace with actual data retrieval -->
+    <Method name="getDepartments">
+      <Source>
+        <![CDATA[
+          // Replace this with your actual department data retrieval logic.
+          wdContext.nodeDepartments().removeAllElements();
+          wdContext.nodeDepartments().createNodeWithKey(new String[]{"100"});
+          wdContext.nodeDepartments().currentDepartmentElement().setDeptID("100");
+          wdContext.nodeDepartments().currentDepartmentElement().setDeptName("Sales");
+          wdContext.nodeDepartments().createNodeWithKey(new String[]{"200"});
+          wdContext.nodeDepartments().currentDepartmentElement().setDeptID("200");
+          wdContext.nodeDepartments().currentDepartmentElement().setDeptName("Marketing");
+          return wdContext.nodeDepartments();
+        ]]>
+      </Source>
+    </Method>
+
+  </Controller>
+</WebDynpro>
